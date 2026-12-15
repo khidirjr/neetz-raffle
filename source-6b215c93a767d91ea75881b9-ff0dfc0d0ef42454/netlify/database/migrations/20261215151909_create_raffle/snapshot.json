@@ -1,0 +1,295 @@
+{
+  "version": "8",
+  "dialect": "postgres",
+  "id": "7b3b07bd-b164-43fc-bcaf-d9ca73f04f14",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "isRlsEnabled": false,
+      "name": "raffle_draws",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "raffle_entries",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "preview",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_draws"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "winner",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_draws"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "reference",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "preview",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "name",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "handle",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "slot",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "transfer",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "name": "cancelled",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "preview",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "slot",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "raffle_unique_slot",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "preview",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "transfer",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "raffle_unique_transfer",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "preview",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "handle",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "not \"cancelled\"",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "raffle_one_active_entry",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "preview"
+      ],
+      "schemaTo": "public",
+      "tableTo": "raffle_draws",
+      "columnsTo": [
+        "preview"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "raffle_entries_preview_raffle_draws_preview_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "columns": [
+        "preview"
+      ],
+      "nameExplicit": false,
+      "name": "raffle_draws_pkey",
+      "schema": "public",
+      "table": "raffle_draws",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "reference"
+      ],
+      "nameExplicit": false,
+      "name": "raffle_entries_pkey",
+      "schema": "public",
+      "table": "raffle_entries",
+      "entityType": "pks"
+    },
+    {
+      "value": "\"winner\" between 1 and 25",
+      "name": "raffle_winner_range",
+      "entityType": "checks",
+      "schema": "public",
+      "table": "raffle_draws"
+    },
+    {
+      "value": "\"slot\" between 1 and 25",
+      "name": "raffle_slot_range",
+      "entityType": "checks",
+      "schema": "public",
+      "table": "raffle_entries"
+    },
+    {
+      "value": "(\"slot\" is null) = (\"transfer\" is null) and (not \"cancelled\" or \"slot\" is null)",
+      "name": "raffle_approval_requires_transfer",
+      "entityType": "checks",
+      "schema": "public",
+      "table": "raffle_entries"
+    }
+  ],
+  "renames": []
+}

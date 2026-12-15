@@ -1,0 +1,6 @@
+[build]
+command = "npm run prepare-site"
+publish = "dist"
+
+[functions]
+directory = "netlify/functions"

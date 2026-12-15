@@ -1,0 +1,22 @@
+{
+  "name": "neetz-raffle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-site": "mkdir -p dist && cp index.html dist/index.html && esbuild src/raffle.mjs --bundle --format=esm --outfile=dist/raffle.js"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@netlify/functions": "^7.0.0",
+    "@netlify/identity": "^2.0.1",
+    "drizzle-orm": "^1.0.0-beta.22",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^1.0.0-beta.22",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
